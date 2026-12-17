@@ -1,0 +1,20 @@
+{
+  "name": "qa-automation-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright and TypeScript UI plus API test suite for the Sauce Labs demo shop",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:api": "playwright test tests/api",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
