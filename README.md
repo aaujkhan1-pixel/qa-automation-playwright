@@ -2,7 +2,7 @@
 
 A small end-to-end test suite for a public demo shop, written in TypeScript with Playwright.
 
-I am a manual QA tester moving into automation. This project is here to answer one question honestly: how do I actually write automated tests? It covers a login, a product list, a cart and a checkout, plus a group of API checks. It is built the way I would build a real suite: page objects instead of selectors scattered through tests, shared fixtures instead of repeated setup, negative cases next to the happy paths, and a CI workflow that runs everything and publishes a report.
+I am a manual QA tester moving into automation. This project is here to answer one question honestly: how do I actually write automated tests? It covers a login, a product list, a cart and a checkout, plus a group of API checks. It is built the way I would build a real suite: page objects instead of selectors scattered through tests, shared fixtures instead of repeated setup, negative cases next to the happy paths, and a GitHub Actions workflow written for the suite.
 
 Current state: 16 tests, all passing on Chromium in about 12 seconds.
 
@@ -30,7 +30,7 @@ src/data/       test data: demo users and the six products with their prices
 src/utils/      small helpers for reading prices off the screen and comparing money
 tests/          the specs, grouped by feature
 tests/api/      the API checks
-.github/        the GitHub Actions workflow
+.github/        the GitHub Actions workflow (written, not yet published, see Continuous integration)
 ```
 
 Two rules keep it readable. Tests never touch a CSS selector directly; they call a method on a page object, so a markup change is one edit in one file. Tests never repeat setup; the `signedIn` fixture logs in before the test body starts.
@@ -99,7 +99,9 @@ npm test
 
 ## Continuous integration
 
-`.github/workflows/playwright.yml` runs on every push to `main`, on every pull request, and on demand. It installs dependencies, installs Chromium, runs the suite, and uploads the HTML report as a build artefact you can download and open.
+The workflow is written and sitting in the project as `.github/workflows/playwright.yml`. It is not published to this repository yet, so the Actions tab is empty. GitHub refuses a workflow file pushed with a personal access token that lacks the `workflow` scope, and adding that scope is a permission change on my account, not a code change. Everything below is what the workflow does once it is enabled.
+
+When it runs, it runs on every push to `main`, on every pull request, and on demand. It installs dependencies, installs Chromium, runs the suite, and uploads the HTML report as a build artefact you can download and open.
 
 The config is deliberately split between local and CI:
 
@@ -109,6 +111,8 @@ The config is deliberately split between local and CI:
 - the HTML report is generated on every run
 
 When a test fails, the report shows the screenshot at the point of failure, the video, and a trace I can open to step through the run.
+
+Until the workflow is enabled, the suite runs locally with `npm test`, about 12 seconds on Chromium.
 
 ## How these tests map to QA skills
 
@@ -122,7 +126,7 @@ When a test fails, the report shows the screenshot at the point of failure, the 
 | Test data management | Demo users and products in `src/data`, so data is not buried inside test bodies. |
 | Maintainability | Page objects and fixtures mean a UI change is one edit, and a new test is a few lines. |
 | API testing | A request context group that checks status, headers and body shape without opening a browser. |
-| CI and reporting | GitHub Actions workflow with artefacts, retries on CI only, trace and screenshot capture. |
+| CI and reporting | GitHub Actions workflow written for the suite: install, run, upload the report as an artefact, retries on CI only, trace and screenshot capture. Its current status is described under Continuous integration. |
 | Debugging | Trace viewer, video and screenshots on failure. I checked these myself by breaking an expected price on purpose: the cart test failed, and the screenshot showed the real price next to the expected one. |
 
 ## What I would add next
